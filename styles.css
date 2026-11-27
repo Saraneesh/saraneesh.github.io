@@ -471,6 +471,13 @@ p {
   padding: 1.65rem;
   box-shadow: var(--shadow);
   backdrop-filter: blur(16px);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero-content {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .avatar-wrapper {
@@ -578,7 +585,10 @@ p {
   padding: 0.95rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
+  max-width: 100%;
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .kw { color: #c4b5fd; }
@@ -613,6 +623,9 @@ p {
   padding: 1.6rem;
   box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -1023,15 +1036,16 @@ p {
 @media (max-width: 960px) {
   .hero,
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 768px) {
   .about-grid,
   .cert-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
+  .contact-grid,
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .nav-toggle {
@@ -1058,12 +1072,16 @@ p {
   }
 
   .hero {
-    padding: 2.5rem 0 2.25rem;
-    gap: 1.75rem;
+    padding: 2.25rem 0 2rem;
+    gap: 1.5rem;
   }
 
   .hero-card {
-    padding: 1.25rem;
+    padding: 1.2rem;
+  }
+
+  .section {
+    padding: 2.5rem 0;
   }
 
   .modal-lg {
@@ -1073,7 +1091,25 @@ p {
 
 @media (max-width: 480px) {
   .container {
-    width: 93%;
+    width: 92%;
+  }
+
+  .brand-text {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .hero h1 {
+    font-size: 1.95rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .status-pill {
+    font-size: 0.76rem;
+    padding: 0.36rem 0.78rem;
   }
 
   .btn {
@@ -1089,12 +1125,25 @@ p {
     width: 100%;
   }
 
+  .hero-socials {
+    gap: 0.5rem;
+  }
+
+  .social-pill {
+    font-size: 0.8rem;
+    padding: 0.38rem 0.75rem;
+  }
+
   .hero-metrics {
     gap: 0.5rem;
   }
 
   .metric {
     padding: 0.55rem 0.35rem;
+  }
+
+  .card {
+    padding: 1.2rem;
   }
 
   .project-top {
@@ -1104,6 +1153,19 @@ p {
   .terminal-box pre {
     font-size: 0.72rem;
     padding: 0.75rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.65rem;
+  }
+
+  .modal-header {
+    padding: 0.9rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .modal-body {
+    padding: 1rem;
   }
 
   .floating-top {
